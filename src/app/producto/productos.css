@@ -1,0 +1,27 @@
+/*
+ * Reparto de la pantalla de listado. Las mismas reglas las necesitan
+ * categorias y usuarios; se dejan en cada pantalla porque son pocas y evitan
+ * un archivo compartido extra.
+ */
+.pagina__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.pagina__subtitulo {
+  margin-top: var(--space-xs);
+  color: var(--color-texto-apagado);
+}
+
+/* La tabla se desplaza sola en pantallas angostas. */
+.tabla__contenedor {
+  overflow-x: auto;
+}
+
+.tabla__numero {
+  text-align: right;
+}

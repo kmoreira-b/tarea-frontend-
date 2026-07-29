@@ -1,0 +1,42 @@
+/* Estilos compartidos por las pantallas de login y registro. */
+.sesion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: var(--space-md);
+}
+
+.sesion__caja {
+  width: 100%;
+  max-width: 400px;
+}
+
+.sesion__titulo {
+  font-size: 1.5rem;
+}
+
+.sesion__ayuda {
+  margin: var(--space-xs) 0 var(--space-lg);
+  font-size: 0.9375rem;
+  color: var(--color-texto-apagado);
+}
+
+.sesion__boton {
+  width: 100%;
+  margin-top: var(--space-sm);
+}
+
+.sesion__pie {
+  margin-top: var(--space-md);
+  font-size: 0.9375rem;
+  text-align: center;
+  color: var(--color-texto-apagado);
+}
+
+.sesion__pie a {
+  /* La variante clara del cyan; --color-primary-dark queda muy apagado
+     sobre la tarjeta oscura. */
+  color: var(--color-primary-light);
+  font-weight: 500;
+}

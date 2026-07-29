@@ -1,0 +1,78 @@
+<section class="pagina">
+  <header class="pagina__encabezado">
+    <div>
+      <h1>Categorias</h1>
+      <p class="pagina__subtitulo">
+        @if (esSuperAdmin()) {
+          Registra, actualiza y elimina las categorias del sistema.
+        } @else {
+          Consulta de categorias.
+        }
+      </p>
+    </div>
+
+    @if (esSuperAdmin()) {
+      <a class="btn btn--primary" routerLink="/categorias/nueva">Nueva categoria</a>
+    }
+  </header>
+
+  <div class="card">
+    @if (cargando()) {
+      <p class="vacio">Cargando categorias...</p>
+    } @else if (categorias().length === 0) {
+      <p class="vacio">Todavia no hay categorias registradas.</p>
+    } @else {
+      <div class="tabla__contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripcion</th>
+              @if (esSuperAdmin()) {
+                <th class="tabla__numero">Acciones</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (categoria of categorias(); track categoria.id) {
+              <tr>
+                <td>{{ categoria.nombre }}</td>
+                <td>{{ categoria.descripcion }}</td>
+                @if (esSuperAdmin()) {
+                  <td>
+                    <div class="tabla__acciones">
+                      <a
+                        class="btn btn--secondary btn--sm"
+                        [routerLink]="['/categorias', categoria.id, 'editar']"
+                      >
+                        Editar
+                      </a>
+                      <button
+                        type="button"
+                        class="btn btn--danger-outline btn--sm"
+                        (click)="pedirEliminar(categoria)"
+                      >
+                        Eliminar
+                      </button>
+                    </div>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>
+
+@if (categoriaPorEliminar(); as categoria) {
+  <app-confirmacion
+    titulo="Eliminar categoria"
+    [mensaje]="
+      'Se va a eliminar la categoria ' + categoria.nombre + '. Esta accion no se puede deshacer.'
+    "
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="cancelarEliminar()"
+  />
+}

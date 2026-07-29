@@ -1,0 +1,20 @@
+/* Solo el reparto del formulario: colores y campos vienen de styles.css. */
+.formulario {
+  max-width: 560px;
+}
+
+.formulario__titulo {
+  margin-bottom: var(--space-lg);
+  font-size: 1.25rem;
+}
+
+.campo__requerido {
+  color: var(--color-coral);
+}
+
+.formulario__acciones {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+  margin-top: var(--space-lg);
+}

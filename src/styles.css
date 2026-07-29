@@ -1,0 +1,335 @@
+/*
+ * Estilos globales.
+ *
+ * Tema "Arctic Dark": superficies oscuras en azul marino con el cyan de la
+ * marca como color de acento. Usar siempre las variables de :root para
+ * mantener la consistencia entre pantallas.
+ *
+ * Los tokens estan separados en dos grupos a proposito:
+ *  - los de SUPERFICIE y TEXTO dicen para que sirve el color (fondo, tarjeta,
+ *    borde, texto), y son los que cambian si se cambia el tema,
+ *  - los de PALETA son colores fijos de marca (cyan, coral, verde) que no
+ *    dependen del tema.
+ * Por eso --color-white se usa solo para texto sobre un boton de color, nunca
+ * como fondo de una tarjeta.
+ */
+:root {
+  /* El navegador pinta en oscuro los controles nativos: barras de scroll y la
+     lista desplegable de los <select>. Sin esto quedan blancos y desentonan. */
+  color-scheme: dark;
+
+  /* Superficies */
+  --color-fondo: #061b2a;
+  --color-barra: #02121d;
+  --color-superficie: #0d2b40;
+  --color-superficie-alta: #123551;
+  --color-campo: #082234;
+  --color-borde: #17415c;
+
+  /* Texto */
+  --color-texto: #e2f2fb;
+  --color-texto-apagado: #7fa3ba;
+
+  /* Paleta Arctic (colores de marca, no cambian con el tema) */
+  --color-base: #061b2a;
+  --color-primary: #00b4d8;
+  --color-primary-dark: #0096b5;
+  --color-primary-light: #67e8f9;
+  --color-coral: #ff6b6b;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-white: #ffffff;
+
+  /* Espaciado (multiplos de 8px) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+h1 {
+  font-weight: 800;
+}
+
+h2,
+h3 {
+  font-weight: 700;
+}
+
+/*
+ * Botones estandar del design system Arctic — FUENTE UNICA DE VERDAD.
+ * Confirmar/guardar usa .btn--primary (cyan); eliminar/cancelar destructivo
+ * usa .btn--danger (coral); .btn--secondary (delineado) para el cancelar
+ * neutro junto a una accion destructiva.
+ * Cada pantalla define solo el ancho/reparto de sus botones; los colores y el
+ * tamano base viven aqui.
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-width: 120px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Primary — confirmar / enviar / guardar.
+   El texto va en azul muy oscuro porque el fondo cyan es claro. */
+.btn--primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-base);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn--primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.45);
+}
+
+/* Danger solido — se reserva para el boton que confirma el borrado dentro del
+   dialogo, que es donde la accion de verdad ocurre.
+   El texto va oscuro, igual que en .btn--primary: blanco sobre coral se queda
+   en 2.8:1 de contraste y no alcanza el minimo legible. */
+.btn--danger {
+  background-color: var(--color-coral);
+  border-color: var(--color-coral);
+  color: var(--color-base);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background-color: #e85d5d;
+  border-color: #e85d5d;
+}
+
+.btn--danger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.45);
+}
+
+/* Danger delineado — para el "Eliminar" de una fila de tabla, que solo abre
+   el dialogo. Tiene el mismo peso visual que .btn--secondary, asi que las dos
+   acciones de la fila (Editar y Eliminar) se ven parejas en vez de competir. */
+.btn--danger-outline {
+  background-color: transparent;
+  border-color: var(--color-coral);
+  color: var(--color-coral);
+}
+
+.btn--danger-outline:hover:not(:disabled) {
+  background-color: var(--color-coral);
+  border-color: var(--color-coral);
+  color: var(--color-base);
+}
+
+.btn--danger-outline:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.45);
+}
+
+/* Secondary — cancelar neutro junto a una accion destructiva */
+.btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: rgba(0, 180, 216, 0.14);
+}
+
+.btn--secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.45);
+}
+
+/* Boton pequeno para las acciones dentro de una fila de tabla.
+   Lleva un ancho minimo para que "Editar" y "Eliminar" midan igual y la
+   columna de acciones quede alineada de una fila a otra. */
+.btn--sm {
+  min-width: 88px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+}
+
+/*
+ * Tarjeta y tabla: se repiten en las tres pantallas de listado
+ * (productos, categorias, usuarios), asi que viven aqui.
+ */
+.card {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  padding: var(--space-lg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla th {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-apagado);
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--color-superficie-alta);
+}
+
+/* Acciones de una fila (Editar / Eliminar), pegadas al borde derecho para que
+   queden bajo el encabezado ACCIONES.
+   La separacion es amplia a proposito: al ser los dos botones delineados y del
+   mismo ancho, con menos espacio se leen como un solo bloque partido en dos. */
+.tabla__acciones {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: flex-end;
+}
+
+/* Etiqueta de rol */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.badge--admin {
+  background-color: rgba(0, 180, 216, 0.18);
+  color: var(--color-primary-light);
+}
+
+.badge--user {
+  background-color: rgba(127, 163, 186, 0.18);
+  color: var(--color-texto-apagado);
+}
+
+/* Campos de formulario */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-texto-apagado);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-texto);
+  background: var(--color-campo);
+}
+
+.campo textarea {
+  height: auto;
+  min-height: 80px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--color-texto-apagado);
+  opacity: 0.7;
+}
+
+/* Las opciones del desplegable se pintan aparte del <select>. */
+.campo select option {
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.25);
+}
+
+/* Chrome pinta de blanco los campos autocompletados (usuario y contrasena) e
+   ignora el background normal; hay que forzarlo con la sombra interna. */
+.campo input:-webkit-autofill,
+.campo input:-webkit-autofill:hover,
+.campo input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-texto);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-campo) inset;
+  caret-color: var(--color-texto);
+}
+
+.campo__error {
+  font-size: 0.8125rem;
+  color: var(--color-coral);
+}
+
+.vacio {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-texto-apagado);
+}

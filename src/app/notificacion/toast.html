@@ -1,0 +1,8 @@
+@if (notificacion(); as aviso) {
+  <div class="toast" [class]="'toast--' + aviso.tipo" role="status">
+    <span class="toast__mensaje">{{ aviso.mensaje }}</span>
+    <button type="button" class="toast__cerrar" (click)="cerrar()" aria-label="Cerrar aviso">
+      &times;
+    </button>
+  </div>
+}

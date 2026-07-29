@@ -1,0 +1,12 @@
+<div class="fondo" role="dialog" aria-modal="true">
+  <div class="dialogo card">
+    <h2 class="dialogo__titulo">{{ titulo() }}</h2>
+    <p class="dialogo__mensaje">{{ mensaje() }}</p>
+    <div class="dialogo__acciones">
+      <button type="button" class="btn btn--secondary" (click)="cancelar.emit()">Cancelar</button>
+      <button type="button" class="btn btn--danger" (click)="confirmar.emit()">
+        {{ textoConfirmar() }}
+      </button>
+    </div>
+  </div>
+</div>

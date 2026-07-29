@@ -1,0 +1,13 @@
+@if (listo()) {
+  <app-formulario-entidad
+    [titulo]="titulo"
+    [campos]="campos()"
+    [valores]="valores()"
+    [guardando]="guardando()"
+    [textoBoton]="esEdicion ? 'Actualizar' : 'Registrar'"
+    (guardar)="alGuardar($event)"
+    (cancelar)="alCancelar()"
+  />
+} @else {
+  <p class="vacio">Cargando formulario...</p>
+}

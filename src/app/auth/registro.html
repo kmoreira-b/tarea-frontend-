@@ -1,0 +1,41 @@
+<section class="sesion">
+  <form class="card sesion__caja" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <h1 class="sesion__titulo">Crear cuenta</h1>
+    <p class="sesion__ayuda"></p>
+
+    <div class="campo">
+      <label for="username">Usuario</label>
+      <input id="username" type="text" formControlName="username" autocomplete="username" />
+      @if (formulario.controls.username.invalid && formulario.controls.username.touched) {
+        <span class="campo__error">El usuario debe tener al menos 3 caracteres.</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="password">Contrasena</label>
+      <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+      @if (formulario.controls.password.invalid && formulario.controls.password.touched) {
+        <span class="campo__error">La contrasena debe tener al menos 4 caracteres.</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="confirmacion">Confirmar contrasena</label>
+      <input
+        id="confirmacion"
+        type="password"
+        formControlName="confirmacion"
+        autocomplete="new-password"
+      />
+      @if (formulario.hasError('contrasenasDistintas') && formulario.controls.confirmacion.touched) {
+        <span class="campo__error">Las contrasenas no coinciden.</span>
+      }
+    </div>
+
+    <button type="submit" class="btn btn--primary sesion__boton" [disabled]="enviando()">
+      {{ enviando() ? 'Creando...' : 'Registrarme' }}
+    </button>
+
+    <p class="sesion__pie">Ya tenes cuenta? <a routerLink="/login">Inicia sesion</a></p>
+  </form>
+</section>

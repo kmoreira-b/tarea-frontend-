@@ -1,0 +1,50 @@
+<form class="card formulario" [formGroup]="formulario()" (ngSubmit)="alEnviar()" novalidate>
+  <h2 class="formulario__titulo">{{ titulo() }}</h2>
+
+  @for (campo of campos(); track campo.nombre) {
+    <div class="campo">
+      <label [attr.for]="campo.nombre">
+        {{ campo.etiqueta }}@if (campo.requerido) {<span class="campo__requerido"> *</span>}
+      </label>
+
+      @switch (campo.tipo) {
+        @case ('area') {
+          <textarea
+            [id]="campo.nombre"
+            [formControlName]="campo.nombre"
+            [attr.placeholder]="campo.placeholder ?? null"
+          ></textarea>
+        }
+        @case ('select') {
+          <select [id]="campo.nombre" [formControlName]="campo.nombre">
+            <option [ngValue]="null" disabled>Seleccione una opcion</option>
+            @for (opcion of campo.opciones ?? []; track opcion.valor) {
+              <option [ngValue]="opcion.valor">{{ opcion.etiqueta }}</option>
+            }
+          </select>
+        }
+        @default {
+          <input
+            [id]="campo.nombre"
+            [type]="tipoInput(campo)"
+            [attr.step]="pasoInput(campo)"
+            [attr.min]="campo.min ?? null"
+            [formControlName]="campo.nombre"
+            [attr.placeholder]="campo.placeholder ?? null"
+          />
+        }
+      }
+
+      @if (tieneError(campo.nombre)) {
+        <span class="campo__error">{{ mensajeError(campo) }}</span>
+      }
+    </div>
+  }
+
+  <div class="formulario__acciones">
+    <button type="button" class="btn btn--secondary" (click)="cancelar.emit()">Cancelar</button>
+    <button type="submit" class="btn btn--primary" [disabled]="guardando()">
+      {{ guardando() ? 'Guardando...' : textoBoton() }}
+    </button>
+  </div>
+</form>

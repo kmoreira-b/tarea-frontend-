@@ -1,0 +1,59 @@
+/* Barra de navegacion del shell. */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  /* Un paso mas oscura que el fondo de la pagina, con borde para separarlas. */
+  background-color: var(--color-barra);
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto);
+}
+
+.barra__marca {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-primary-light);
+  text-decoration: none;
+}
+
+.barra__nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.barra__nav a {
+  padding: var(--space-xs) 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-texto-apagado);
+  text-decoration: none;
+}
+
+.barra__nav a:hover {
+  color: var(--color-texto);
+}
+
+.barra__enlace--activo {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-texto);
+  font-weight: 500;
+}
+
+.barra__sesion {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.barra__usuario {
+  font-weight: 500;
+}
+
+.contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}

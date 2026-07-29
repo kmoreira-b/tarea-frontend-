@@ -1,0 +1,22 @@
+/* Mismo reparto que la pantalla de productos. */
+.pagina__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.pagina__subtitulo {
+  margin-top: var(--space-xs);
+  color: var(--color-texto-apagado);
+}
+
+.tabla__contenedor {
+  overflow-x: auto;
+}
+
+.tabla__numero {
+  text-align: right;
+}

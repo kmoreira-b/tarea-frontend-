@@ -1,0 +1,32 @@
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background-color: rgba(1, 6, 11, 0.72);
+}
+
+.dialogo {
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+.dialogo__titulo {
+  margin-bottom: var(--space-sm);
+  font-size: 1.125rem;
+}
+
+.dialogo__mensaje {
+  color: var(--color-texto-apagado);
+}
+
+.dialogo__acciones {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+  margin-top: var(--space-lg);
+}

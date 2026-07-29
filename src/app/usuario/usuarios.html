@@ -1,0 +1,47 @@
+<section class="pagina">
+  <header class="pagina__encabezado">
+    <div>
+      <h1>Usuarios</h1>
+      <p class="pagina__subtitulo">
+        Usuarios registrados en el sistema.
+      </p>
+    </div>
+  </header>
+
+  <div class="card">
+    @if (cargando()) {
+      <p class="vacio">Cargando usuarios...</p>
+    } @else if (usuarios().length === 0) {
+      <p class="vacio">No hay usuarios registrados.</p>
+    } @else {
+      <div class="tabla__contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th class="tabla__numero">Id</th>
+              <th>Usuario</th>
+              <th>Rol</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (usuario of usuarios(); track usuario.id) {
+              <tr>
+                <td class="tabla__numero">{{ usuario.id }}</td>
+                <td>{{ usuario.username }}</td>
+                <td>
+                  <span
+                    class="badge"
+                    [class.badge--admin]="esAdmin(usuario)"
+                    [class.badge--user]="!esAdmin(usuario)"
+                  >
+                    {{ usuario.rol }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

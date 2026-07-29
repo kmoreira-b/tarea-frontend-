@@ -1,0 +1,33 @@
+@if (autenticado()) {
+  <header class="barra">
+
+    <nav class="barra__nav">
+      <a routerLink="/productos" routerLinkActive="barra__enlace--activo">Productos</a>
+      <a routerLink="/categorias" routerLinkActive="barra__enlace--activo">Categorias</a>
+      <!-- Solo el SUPER-ADMIN-ROLE ve el acceso a Usuarios. -->
+      @if (esSuperAdmin()) {
+        <a routerLink="/usuarios" routerLinkActive="barra__enlace--activo">Usuarios</a>
+      }
+    </nav>
+
+    <div class="barra__sesion">
+      <span class="barra__usuario">{{ usuario()?.username }}</span>
+      <span
+        class="badge"
+        [class.badge--admin]="esSuperAdmin()"
+        [class.badge--user]="!esSuperAdmin()"
+      >
+        {{ usuario()?.rol }}
+      </span>
+      <button type="button" class="btn btn--secondary btn--sm" (click)="cerrarSesion()">
+        Salir
+      </button>
+    </div>
+  </header>
+}
+
+<main class="contenido">
+  <router-outlet />
+</main>
+
+<app-toast />
